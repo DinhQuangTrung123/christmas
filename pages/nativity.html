@@ -616,7 +616,7 @@
       })();
 
       /* ---------- Lyrics synced to the song (Silent Night, public domain) ----------
-         Measured on audio/Silent Night.mp3: 6 verses of 12 bars; each lyric line = 2 bars = 3.872 s.
+         Measured on audio/music10.mp3 (Silent Night): 6 verses of 12 bars; each lyric line = 2 bars = 3.872 s.
          VERSE_START = time of the first note ("Si-") of every verse, in seconds.
          If you swap the song, re-measure these and the line length. */
       const VERSE_START = [0.35, 23.58, 46.80, 70.03, 93.26, 116.49];
@@ -675,7 +675,7 @@
 
       /* ---------- Music: "Silent Night" starts when the page opens ----------
          Browsers often block autoplay with sound, so if it is blocked we start on the first tap/key. */
-      const MUSIC_SRC = '../audio/Silent%20Night.mp3';
+      const MUSIC_SRC = '../audio/music10.mp3';
       const audio = new Audio(MUSIC_SRC);
       audio.loop = true; audio.volume = 0.75; audio.preload = 'auto';
       const musicBtn = $('musicBtn'), hint = $('hint');

@@ -25,7 +25,7 @@ js/               # script, đánh số theo thứ tự nạp (script thường,
 images/           # image1.jpg, image2.jpg, ... (ảnh album)
 images/tree/      # t1.jpg, t2.jpg, ... bản thu nhỏ cho cây thông 3D
 icons/            # icon1.svg, icon2.svg, ... (icon Giáng Sinh)
-audio/            # music1.mp3, music2.mp3, ... (nhạc nền)
+audio/            # music1.mp3, music2.mp3, ... (nhạc nền); music10 = Silent Night (hang đá), music11 = O Holy Night (cây thông 3D)
 ```
 
 | File JS | Việc |
