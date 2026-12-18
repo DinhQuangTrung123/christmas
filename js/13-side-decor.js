@@ -35,7 +35,7 @@
     // icon bồng bềnh
     items.forEach(([name, top, delay]) => {
       const img = document.createElement("img");
-      img.src = `icons/icon${name}.svg`;
+      img.src = `../icons/icon${name}.svg`;
       img.alt = "";
       img.className = "side-icon";
       img.style.top = top + "%";

@@ -10,7 +10,7 @@ const SVGNS = "http://www.w3.org/2000/svg";
 // Trang tự dò xem ảnh nào còn tồn tại, nên xóa ảnh nào cũng không bị ô đen.
 // Chỉ cần đổi IMAGE_MAX nếu sau này có số ảnh lớn hơn 100.
 const IMAGE_MAX = 100;
-const imageSrc = (n) => `images/image${n}.jpg`;
+const imageSrc = (n) => `../images/image${n}.jpg`;
 
 // Promise trả về mảng số ảnh còn tồn tại, ví dụ [1, 2, 5, 6, ...]
 const imagesReady = (async () => {

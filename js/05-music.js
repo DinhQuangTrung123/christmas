@@ -6,7 +6,7 @@
 const music = $("music");
 const musicToggle = $("musicToggle");
 const AUDIO_MAX = 50; // dò music1 ... music50
-const audioSrc = (n) => `audio/music${n}.mp3`;
+const audioSrc = (n) => `../audio/music${n}.mp3`;
 
 let playlist = [1]; // tạm thời, cập nhật ngay khi dò xong
 let track = 0; // vị trí trong playlist

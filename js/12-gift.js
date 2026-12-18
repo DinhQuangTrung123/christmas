@@ -26,7 +26,7 @@ giftBtn.addEventListener("click", () => {
 
 const fallImages = Array.from(
   { length: 10 },
-  (_, i) => `icons/icon${i + 1}.svg`,
+  (_, i) => `../icons/icon${i + 1}.svg`,
 );
 let fallTimer, fwTimer;
 function startFalling() {

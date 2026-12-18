@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nativity Scene 🌟</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ===== Nativity page - standalone, does not use the main site css/js ===== */
+      * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+      :root { --gold: #ffd86b; }
+      body {
+        font-family: 'Quicksand', 'Segoe UI', sans-serif; color: #fff; text-align: center;
+        min-height: 100vh; overflow-x: hidden;
+        background: linear-gradient(180deg, #03061a 0%, #0a1546 55%, #1d1448 100%);
+        background-attachment: fixed;
+      }
+      #snow { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
+      .stars { position: fixed; inset: 0; pointer-events: none; }
+      .stars i { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff; animation: tw 3s ease-in-out infinite; }
+      @keyframes tw { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
+
+      main { position: relative; z-index: 2; max-width: 900px; margin: 0 auto; padding: 24px 14px 60px; }
+      h1 { font-family: 'Great Vibes', cursive; font-weight: 400; font-size: clamp(2.4rem, 8vw, 4.2rem); color: var(--gold); text-shadow: 0 0 22px rgba(255, 216, 107, 0.55); }
+      .sub { opacity: 0.85; margin: 2px 0 6px; letter-spacing: 0.5px; }
+      .lyric { min-height: 2em; margin-bottom: 12px; font-style: italic; font-size: clamp(1rem, 3.4vw, 1.3rem); --p: 0; }
+      .lyric span { display: inline-block; animation: lyr 0.6s ease both;
+        background: linear-gradient(90deg, #ffe08a calc(var(--p) * 1%), rgba(255, 233, 168, 0.42) calc(var(--p) * 1%));
+        -webkit-background-clip: text; background-clip: text; color: transparent; }
+      @keyframes lyr { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+      /* ===== Scene ===== */
+      .scene { position: relative; width: 100%; border-radius: 22px; overflow: hidden; background: #070d2e;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 216, 107, 0.25); }
+      .scene svg { display: block; width: 100%; height: auto; }
+
+      /* SVG animations: transform-box makes transform-origin relative to each shape */
+      svg .a { transform-box: fill-box; }
+
+      /* --- unlit / lit state --- */
+      #glow, #beam, #bethStar, .halo, #lampGlow, #rays, #shaft, .win-lit { opacity: 0; transition: opacity 2.2s ease; }
+      .lit #glow { opacity: 1; } .lit #beam { opacity: 1; } .lit #bethStar { opacity: 1; }
+      .lit .halo { opacity: 1; } .lit #fire { opacity: 1; } .lit #lampGlow { opacity: 1; } .lit #rays { opacity: 1; }
+      .lit #shaft { opacity: 1; } .lit .win-lit { opacity: 1; }
+      #darkVeil { opacity: 0.6; transition: opacity 2.4s ease; }
+      .lit #darkVeil { opacity: 0; }
+      #bethStar { transform-box: fill-box; transform-origin: center; animation: pulse 2.6s ease-in-out infinite; }
+      @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+      #rays { transform-box: fill-box; transform-origin: center; animation: spin 40s linear infinite; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      #glow { animation: glowFlick 3s ease-in-out infinite; }
+      @keyframes glowFlick { 0%, 100% { filter: brightness(1); } 45% { filter: brightness(0.9); } 60% { filter: brightness(1.06); } }
+      #lampGlow { animation: flick 1.7s ease-in-out infinite; }
+      @keyframes flick { 0%, 100% { opacity: 1; } 40% { opacity: 0.72; } 60% { opacity: 0.95; } }
+      .halo { animation: haloP 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      @keyframes haloP { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.14); } }
+
+      /* --- living things --- */
+      .breathe { transform-origin: 50% 100%; animation: breathe 4s ease-in-out infinite; }
+      @keyframes breathe { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.018); } }
+      .baby { transform-origin: 50% 100%; animation: babyB 3s ease-in-out infinite; }
+      @keyframes babyB { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.045); } }
+      .hand { transform-origin: 0% 100%; animation: handW 3.4s ease-in-out infinite; }
+      @keyframes handW { 0%, 70%, 100% { transform: rotate(0); } 78% { transform: rotate(-14deg); } 88% { transform: rotate(8deg); } }
+      .nod { transform-origin: 90% 85%; animation: nod 6s ease-in-out infinite; }
+      @keyframes nod { 0%, 100% { transform: rotate(0); } 40% { transform: rotate(5deg); } 60% { transform: rotate(5deg); } }
+      .nodR { transform-origin: 10% 85%; animation: nodR 7s ease-in-out infinite 0.8s; }
+      @keyframes nodR { 0%, 100% { transform: rotate(0); } 40% { transform: rotate(-5deg); } 60% { transform: rotate(-5deg); } }
+      .ear { transform-origin: 50% 100%; animation: ear 5s ease-in-out infinite; }
+      @keyframes ear { 0%, 80%, 100% { transform: rotate(0); } 84% { transform: rotate(-14deg); } 88% { transform: rotate(6deg); } 92% { transform: rotate(-8deg); } }
+      .ear2 { transform-origin: 50% 100%; animation: ear 7s ease-in-out infinite 2s; }
+      .earflick { transform-origin: 85% 50%; animation: earF 6s ease-in-out infinite 1s; }
+      @keyframes earF { 0%, 78%, 100% { transform: rotate(0); } 82% { transform: rotate(-18deg); } 88% { transform: rotate(8deg); } }
+      .tail { transform-origin: 50% 0%; animation: tail 2.8s ease-in-out infinite; }
+      @keyframes tail { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(10deg); } }
+      .blink { transform-origin: 50% 0%; animation: blink 5s infinite; }
+      @keyframes blink { 0%, 92%, 100% { transform: scaleY(0); } 94%, 97% { transform: scaleY(1); } }
+      .lantern { transform-origin: 50% 0%; animation: sway 4.5s ease-in-out infinite; }
+      @keyframes sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+      .flame { transform-origin: 50% 100%; animation: flame 0.9s ease-in-out infinite; }
+      @keyframes flame { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(0.85, 1.15); } }
+      .float { animation: float 5s ease-in-out infinite; }
+      @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+      .wingL { transform-origin: 100% 100%; animation: flapL 1.8s ease-in-out infinite; }
+      .wingR { transform-origin: 0% 100%; animation: flapR 1.8s ease-in-out infinite; }
+      @keyframes flapL { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-12deg); } }
+      @keyframes flapR { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(12deg); } }
+      .shead { transform-origin: 70% 30%; animation: graze 6s ease-in-out infinite; }
+      @keyframes graze { 0%, 100% { transform: rotate(0); } 35%, 65% { transform: rotate(26deg); } }
+      .stail { transform-origin: 50% 100%; animation: tail 1.4s ease-in-out infinite; }
+      .win { animation: win 3s ease-in-out infinite; }
+      @keyframes win { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+      .spark { opacity: 0; animation: rise 6s ease-in infinite; }
+      @keyframes rise { 0% { opacity: 0; transform: translateY(0); } 20% { opacity: 0.95; } 100% { opacity: 0; transform: translateY(-120px) translateX(var(--dx, 10px)); } }
+      .puff { opacity: 0; animation: puff 4.5s ease-out infinite; }
+      @keyframes puff { 0% { opacity: 0; transform: translate(0, 0) scale(0.4); } 20% { opacity: 0.5; } 100% { opacity: 0; transform: translate(var(--px, -12px), -22px) scale(1.6); } }
+      .shoot { opacity: 0; animation: shoot 11s linear infinite 3s; }
+      @keyframes shoot { 0% { opacity: 0; transform: translate(0, 0); } 2% { opacity: 1; } 9% { opacity: 0; transform: translate(-220px, 110px); } 100% { opacity: 0; transform: translate(-220px, 110px); } }
+      .twk { animation: tw 3.4s ease-in-out infinite; }
+      .walk { transform-origin: 50% 100%; animation: walk 2.6s ease-in-out infinite; }
+      @keyframes walk { 0%, 100% { transform: translateY(0) rotate(-1.2deg); } 50% { transform: translateY(-3px) rotate(1.2deg); } }
+      .bow { transform-origin: 50% 100%; animation: bow 7s ease-in-out infinite; }
+      @keyframes bow { 0%, 55%, 100% { transform: rotate(0); } 70%, 85% { transform: rotate(-7deg); } }
+      .cam { transform-origin: 50% 100%; animation: breathe 4.4s ease-in-out infinite; }
+      .camhead { transform-origin: 0% 100%; animation: camH 7s ease-in-out infinite; }
+      @keyframes camH { 0%, 100% { transform: rotate(0); } 35%, 60% { transform: rotate(9deg); } }
+      .sway { transform-origin: 50% 100%; animation: sway2 5s ease-in-out infinite; }
+      @keyframes sway2 { 0%, 100% { transform: rotate(-0.8deg); } 50% { transform: rotate(0.8deg); } }
+      .prayer { transform-origin: 50% 100%; animation: pray 6s ease-in-out infinite; }
+      @keyframes pray { 0%, 100% { transform: rotate(0); } 45%, 65% { transform: rotate(5deg); } }
+      .glint { animation: tw 1.8s ease-in-out infinite; }
+
+      /* ===== Controls ===== */
+      .row { margin-top: 20px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+      .btn { font: inherit; font-weight: 700; font-size: 1.02rem; padding: 12px 26px; border: 0; border-radius: 999px; cursor: pointer;
+        color: #3a1d00; background: linear-gradient(135deg, #ffe58f, #ffb938); box-shadow: 0 6px 22px rgba(255, 190, 70, 0.45); transition: transform 0.2s; }
+      .btn:hover { transform: translateY(-2px) scale(1.03); }
+      .btn.alt { color: #fff; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.3); box-shadow: none; }
+      .hint { margin-top: 10px; font-size: 0.85rem; opacity: 0; transition: opacity 0.6s; }
+      .hint.show { opacity: 0.85; animation: tw 2s ease-in-out infinite; }
+
+      .card { margin: 26px auto 0; max-width: 600px; padding: 24px 26px; background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(6px);
+        border: 1px solid rgba(255, 216, 107, 0.3); border-radius: 18px; line-height: 1.7; opacity: 0; transform: translateY(14px); transition: all 1.4s ease 1s; }
+      .lit .card { opacity: 1; transform: none; }
+      .card .verse { font-style: italic; color: #ffe9a8; }
+      .card .verse small { display: block; opacity: 0.7; margin-top: 4px; font-style: normal; }
+      .card .love { margin-top: 14px; font-family: 'Great Vibes', cursive; font-size: 1.9rem; color: #ffc2d1; }
+      .fl { position: fixed; z-index: 9; pointer-events: none; font-size: 1.4rem; animation: up 2.6s ease-out forwards; }
+      @keyframes up { to { transform: translateY(-140px) scale(1.4); opacity: 0; } }
+
+      @media (prefers-reduced-motion: reduce) {
+        svg *, .stars i, .hint { animation: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="snow"></canvas>
+    <div class="stars" id="stars"></div>
+
+    <main id="page">
+      <h1>Merry Christmas</h1>
+      <p class="sub" id="who">Made just for Trinh, my love 💖</p>
+      <p class="lyric" id="lyric"></p>
+
+      <div class="scene">
+        <svg viewBox="-120 0 1040 600" xmlns="http://www.w3.org/2000/svg" role="img"
+             aria-label="Nativity scene with the Baby Jesus, Mary, Joseph, an ox, a donkey, angels, three wise men with a camel, shepherds with their flock and the Star of Bethlehem">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#03051c" /><stop offset=".5" stop-color="#101d6a" />
+              <stop offset=".85" stop-color="#3a2a7e" /><stop offset="1" stop-color="#6a3f8a" />
+            </linearGradient>
+            <linearGradient id="rock" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#8b8896" /><stop offset=".6" stop-color="#55525f" /><stop offset="1" stop-color="#34323e" />
+            </linearGradient>
+            <radialGradient id="warm" cx=".5" cy=".78" r=".75">
+              <stop offset="0" stop-color="#fff0b0" /><stop offset=".45" stop-color="#ffb347" /><stop offset="1" stop-color="#7a3512" />
+            </radialGradient>
+            <radialGradient id="inDark" cx=".5" cy=".78" r=".75">
+              <stop offset="0" stop-color="#4a3a52" /><stop offset="1" stop-color="#120e1a" />
+            </radialGradient>
+            <linearGradient id="beamG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fff6c4" stop-opacity=".7" /><stop offset="1" stop-color="#fff6c4" stop-opacity="0" />
+            </linearGradient>
+            <linearGradient id="shaftG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fff8d0" stop-opacity=".5" /><stop offset="1" stop-color="#ffe9a0" stop-opacity="0" />
+            </linearGradient>
+            <radialGradient id="starG"><stop offset="0" stop-color="#fff" /><stop offset=".35" stop-color="#ffe58f" stop-opacity=".9" /><stop offset="1" stop-color="#ffe58f" stop-opacity="0" /></radialGradient>
+            <radialGradient id="haloG"><stop offset="0" stop-color="#fff6c8" stop-opacity=".95" /><stop offset=".5" stop-color="#ffd86b" stop-opacity=".5" /><stop offset="1" stop-color="#ffd86b" stop-opacity="0" /></radialGradient>
+            <radialGradient id="lampG"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".9" /><stop offset="1" stop-color="#ffb347" stop-opacity="0" /></radialGradient>
+            <radialGradient id="moonG"><stop offset=".5" stop-color="#e9efff" stop-opacity=".5" /><stop offset="1" stop-color="#e9efff" stop-opacity="0" /></radialGradient>
+            <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a7bf0" /><stop offset="1" stop-color="#1f3f9a" /></linearGradient>
+            <linearGradient id="brown" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8693a" /><stop offset="1" stop-color="#6b3f1e" /></linearGradient>
+            <linearGradient id="don" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a39eab" /><stop offset="1" stop-color="#6f6a78" /></linearGradient>
+            <linearGradient id="ox" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9c6238" /><stop offset="1" stop-color="#5e3719" /></linearGradient>
+            <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6b4423" /><stop offset=".5" stop-color="#a06c38" /><stop offset="1" stop-color="#6b4423" /></linearGradient>
+            <linearGradient id="wing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" /><stop offset="1" stop-color="#cfd9ff" /></linearGradient>
+            <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+              <feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="3" seed="7" /><feDisplacementMap in="SourceGraphic" scale="12" />
+            </filter>
+            <filter id="soft"><feGaussianBlur stdDeviation="3" /></filter>
+            <clipPath id="mouth"><path d="M190 575 C190 420 260 322 400 322 C540 322 610 420 610 575 Z" /></clipPath>
+          </defs>
+
+          <!-- Sky -->
+          <rect x="-120" width="1040" height="600" fill="url(#sky)" />
+          <g id="sstars"></g>
+          <!-- moon -->
+          <circle cx="115" cy="92" r="62" fill="url(#moonG)" />
+          <circle cx="115" cy="92" r="27" fill="#f6f3df" />
+          <circle cx="106" cy="84" r="5" fill="#e2dcc0" /><circle cx="124" cy="101" r="4" fill="#e2dcc0" /><circle cx="122" cy="80" r="2.5" fill="#e2dcc0" />
+          <!-- shooting star -->
+          <g class="shoot"><line x1="690" y1="60" x2="720" y2="48" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".9" /><circle cx="690" cy="60" r="2.4" fill="#fff" /></g>
+
+          <!-- Star rays + beam -->
+          <g id="rays" stroke="#ffe58f" stroke-width="3" stroke-linecap="round" opacity=".7">
+            <line x1="400" y1="30" x2="400" y2="180" /><line x1="325" y1="105" x2="475" y2="105" />
+            <line x1="347" y1="52" x2="453" y2="158" /><line x1="453" y1="52" x2="347" y2="158" />
+          </g>
+          <polygon id="beam" points="391,118 409,118 500,330 300,330" fill="url(#beamG)" />
+
+          <!-- Angels -->
+          <g id="angels"></g>
+
+          <!-- Far hills + Bethlehem -->
+          <g id="town" fill="#0a1240"></g>
+          <path d="M-120 480 L0 480 C90 430 190 440 270 478 C340 505 460 500 540 462 C620 425 720 430 800 470 L920 470 L920 600 L-120 600 Z" fill="#141f66" />
+          <!-- cypress trees -->
+          <g fill="#0b2a30">
+            <path d="M52 500 C38 478 42 430 52 405 C62 430 66 478 52 500 Z" /><path d="M86 506 C76 488 78 456 86 438 C94 456 96 488 86 506 Z" />
+            <path d="M-70 500 C-84 478 -80 430 -70 405 C-60 430 -56 478 -70 500 Z" /><path d="M-36 506 C-46 488 -44 456 -36 438 C-28 456 -26 488 -36 506 Z" /><path d="M748 498 C734 476 738 428 748 402 C758 428 762 476 748 498 Z" /><path d="M714 506 C704 488 706 458 714 440 C722 458 724 488 714 506 Z" />
+          </g>
+          <path d="M-120 530 L0 530 C120 485 230 492 330 515 C450 540 600 490 800 515 L920 515 L920 600 L-120 600 Z" fill="#1c2872" />
+
+          <!-- Cave rock -->
+          <g filter="url(#rough)">
+            <path d="M70 585 C58 440 120 325 240 266 C320 218 480 218 560 266 C680 325 742 440 730 585 Z" fill="url(#rock)" />
+            <ellipse cx="300" cy="258" rx="62" ry="34" fill="url(#rock)" /><ellipse cx="505" cy="254" rx="66" ry="36" fill="url(#rock)" />
+            <ellipse cx="400" cy="236" rx="78" ry="32" fill="url(#rock)" />
+            <ellipse cx="128" cy="520" rx="62" ry="54" fill="url(#rock)" /><ellipse cx="676" cy="522" rx="64" ry="56" fill="url(#rock)" />
+            <ellipse cx="170" cy="400" rx="56" ry="46" fill="url(#rock)" /><ellipse cx="636" cy="396" rx="58" ry="46" fill="url(#rock)" />
+          </g>
+          <g fill="none" stroke="#b8b5c6" stroke-width="3" opacity=".35" stroke-linecap="round">
+            <path d="M255 262 q45 -30 90 -22" /><path d="M450 240 q50 -10 98 20" /><path d="M120 395 q20 -26 55 -22" /><path d="M600 372 q30 -14 60 14" />
+          </g>
+          <g fill="none" stroke="#25222e" stroke-width="2" opacity=".6" stroke-linecap="round">
+            <path d="M170 470 q22 -22 48 -8" /><path d="M590 460 q30 -22 58 -4" /><path d="M300 300 l12 24 l-8 16" /><path d="M500 304 l-10 22 l10 14" />
+            <path d="M140 430 l14 20" /><path d="M660 430 l-12 20" />
+          </g>
+          <!-- snow on rocks -->
+          <g fill="#eef3ff" opacity=".95" filter="url(#soft)">
+            <ellipse cx="300" cy="232" rx="46" ry="9" /><ellipse cx="505" cy="228" rx="50" ry="10" /><ellipse cx="400" cy="212" rx="60" ry="9" />
+            <ellipse cx="170" cy="362" rx="38" ry="7" /><ellipse cx="636" cy="358" rx="40" ry="7" />
+          </g>
+          <!-- moss + grass -->
+          <g fill="none" stroke="#3b8a55" stroke-width="3" stroke-linecap="round">
+            <path d="M232 276 q8 -14 16 -2 q8 -14 16 0" /><path d="M538 272 q8 -14 16 -2 q8 -14 16 2" /><path d="M118 472 q6 -12 12 0 q6 -12 12 0" /><path d="M652 476 q6 -12 12 0 q6 -12 12 0" />
+          </g>
+
+          <!-- Cave interior -->
+          <path d="M190 575 C190 420 260 322 400 322 C540 322 610 420 610 575 Z" fill="url(#inDark)" />
+          <g clip-path="url(#mouth)">
+            <rect id="glow" x="180" y="310" width="440" height="280" fill="url(#warm)" />
+            <polygon id="shaft" points="378,322 422,322 500,575 300,575" fill="url(#shaftG)" />
+            <!-- stalactites -->
+            <g fill="#2a2630" opacity=".9"><path d="M250 360 l8 24 l8 -24 Z" /><path d="M300 338 l7 20 l7 -20 Z" /><path d="M360 326 l6 16 l6 -16 Z" /><path d="M440 326 l6 18 l6 -18 Z" /><path d="M500 338 l8 22 l8 -22 Z" /><path d="M548 362 l8 24 l8 -24 Z" /></g>
+
+            <!-- straw floor -->
+            <path d="M190 548 Q260 534 330 546 T470 546 T610 548 L610 580 L190 580 Z" fill="#c9a34a" />
+            <g stroke="#e8c76a" stroke-width="2" stroke-linecap="round" opacity=".85">
+              <path d="M215 556 l18 -6 M262 562 l20 -4 M320 556 l16 -7 M452 558 l18 -5 M520 554 l20 -7 M560 562 l16 -4 M396 568 l20 -5" />
+            </g>
+            <!-- hay bales -->
+            <g><rect x="205" y="530" width="48" height="30" rx="6" fill="#d9b85a" /><path d="M213 530 v30 M229 530 v30 M245 530 v30" stroke="#a8863a" stroke-width="2" /><path d="M206 540 h46 M206 550 h46" stroke="#e8d08a" stroke-width="1.5" opacity=".7" /></g>
+            <g><rect x="552" y="534" width="44" height="28" rx="6" fill="#d9b85a" /><path d="M560 534 v28 M574 534 v28 M588 534 v28" stroke="#a8863a" stroke-width="2" /></g>
+
+            <!-- DONKEY (behind manger, left) -->
+            <g>
+              <g class="a breathe">
+                <ellipse cx="288" cy="520" rx="52" ry="28" fill="url(#don)" />
+                <ellipse cx="288" cy="536" rx="46" ry="12" fill="#5f5a68" opacity=".35" />
+                <rect x="252" y="530" width="12" height="26" rx="4" fill="#6f6a78" /><rect x="312" y="530" width="12" height="26" rx="4" fill="#6f6a78" />
+                <rect x="252" y="551" width="12" height="6" rx="2" fill="#2e2a34" /><rect x="312" y="551" width="12" height="6" rx="2" fill="#2e2a34" />
+              </g>
+              <g transform="translate(240 506)"><g class="a tail"><path d="M0 0 q-12 10 -8 30" stroke="#5f5a68" stroke-width="5" fill="none" stroke-linecap="round" /><path d="M-8 30 q-5 8 0 12 q6 -4 4 -12 Z" fill="#3e3a46" /></g></g>
+              <!-- neck + head -->
+              <g class="a nod">
+                <path d="M312 508 C326 486 338 474 350 462 L372 480 C362 492 354 508 350 526 Z" fill="#a39eab" />
+                <path d="M344 462 C334 476 326 490 318 506" stroke="#4d4854" stroke-width="5" fill="none" stroke-linecap="round" />
+                <ellipse cx="358" cy="478" rx="15" ry="20" transform="rotate(28 358 478)" fill="#a8a3b0" />
+                <ellipse cx="368" cy="494" rx="10" ry="8" transform="rotate(28 368 494)" fill="#d6d0da" />
+                <circle cx="372" cy="497" r="1.6" fill="#3e3a46" /><circle cx="365" cy="499" r="1.4" fill="#3e3a46" />
+                <g class="a ear"><path d="M346 466 L334 432 L356 456 Z" fill="#8f8a98" /><path d="M345 460 L338 440 L352 456 Z" fill="#e9b3bd" opacity=".9" /></g>
+                <g class="a ear2"><path d="M360 464 L366 430 L374 460 Z" fill="#8f8a98" /><path d="M362 458 L366 438 L370 457 Z" fill="#e9b3bd" opacity=".9" /></g>
+                <ellipse cx="357" cy="477" rx="4" ry="3.4" fill="#f6f3fa" />
+                <circle cx="358" cy="477" r="2.3" fill="#1a1620" /><circle cx="358.8" cy="476.2" r=".8" fill="#fff" />
+                <ellipse class="a blink" cx="357" cy="477" rx="4.4" ry="3.6" fill="#a8a3b0" />
+              </g>
+              <circle class="puff" cx="378" cy="498" r="4" fill="#dfe8ff" style="--px:14px" />
+            </g>
+
+            <!-- OX (behind manger, right) -->
+            <g>
+              <g class="a breathe" style="animation-delay:.6s">
+                <ellipse cx="514" cy="520" rx="56" ry="30" fill="url(#ox)" />
+                <ellipse cx="530" cy="512" rx="20" ry="13" fill="#efe3cf" opacity=".92" /><ellipse cx="490" cy="526" rx="12" ry="8" fill="#efe3cf" opacity=".85" />
+                <ellipse cx="514" cy="538" rx="50" ry="12" fill="#3e2210" opacity=".3" />
+                <rect x="474" y="530" width="13" height="26" rx="4" fill="#6a4020" /><rect x="540" y="530" width="13" height="26" rx="4" fill="#6a4020" />
+                <rect x="474" y="551" width="13" height="6" rx="2" fill="#2a1a0e" /><rect x="540" y="551" width="13" height="6" rx="2" fill="#2a1a0e" />
+              </g>
+              <g transform="translate(566 506)"><g class="a tail" style="animation-delay:.5s"><path d="M0 0 q12 10 8 30" stroke="#5e3719" stroke-width="5" fill="none" stroke-linecap="round" /><path d="M8 30 q5 8 0 14 q-7 -6 -4 -14 Z" fill="#2a1a0e" /></g></g>
+              <g class="a nodR">
+                <path d="M486 508 C474 488 464 476 452 464 L432 482 C444 494 452 508 456 526 Z" fill="#9a5f36" />
+                <ellipse cx="450" cy="480" rx="16" ry="20" transform="rotate(-28 450 480)" fill="#a2663b" />
+                <path d="M440 462 q10 -6 18 0 q-4 8 -10 8 q-6 0 -8 -8 Z" fill="#efe3cf" />
+                <ellipse cx="440" cy="496" rx="11" ry="8.5" transform="rotate(-28 440 496)" fill="#e8c8ac" />
+                <circle cx="436" cy="498" r="1.8" fill="#4a2c18" /><circle cx="444" cy="500" r="1.6" fill="#4a2c18" />
+                <path d="M458 466 q12 -8 8 -26" fill="none" stroke="#f6eddb" stroke-width="5" stroke-linecap="round" />
+                <path d="M438 470 q-12 -6 -12 -22" fill="none" stroke="#f6eddb" stroke-width="5" stroke-linecap="round" />
+                <g class="a earflick"><ellipse cx="468" cy="474" rx="12" ry="5.5" transform="rotate(-16 468 474)" fill="#8a5430" /><ellipse cx="467" cy="474" rx="7" ry="2.6" transform="rotate(-16 467 474)" fill="#e9b3a0" /></g>
+                <ellipse cx="428" cy="476" rx="9" ry="4.5" transform="rotate(28 428 476)" fill="#8a5430" />
+                <ellipse cx="454" cy="479" rx="3.6" ry="3.2" fill="#fff" /><circle cx="454" cy="479" r="2.2" fill="#1a1010" /><circle cx="454.8" cy="478.2" r=".8" fill="#fff" />
+                <ellipse class="a blink" cx="454" cy="479" rx="4" ry="3.4" fill="#a2663b" style="animation-delay:1.4s" />
+              </g>
+              <circle class="puff" cx="434" cy="500" r="4" fill="#dfe8ff" style="--px:-14px;animation-delay:1.6s" />
+            </g>
+
+            <!-- MARY (kneeling, left of manger) -->
+            <g class="a breathe" style="animation-delay:.3s">
+              <path d="M254 580 C250 524 270 482 300 470 C332 480 350 524 346 580 Z" fill="url(#blue)" />
+              <path d="M278 580 C278 540 288 508 300 500 C314 508 322 540 322 580 Z" fill="#eef2ff" opacity=".92" />
+              <path d="M300 472 C298 510 294 548 298 580" stroke="#ffd86b" stroke-width="2.5" fill="none" opacity=".85" />
+              <path d="M264 560 C268 520 280 496 296 488" stroke="#6f96ff" stroke-width="2" fill="none" opacity=".6" />
+              <circle class="halo" cx="302" cy="448" r="26" fill="url(#haloG)" />
+              <circle cx="302" cy="448" r="19" fill="none" stroke="#ffd86b" stroke-width="2.5" opacity=".95" />
+              <g>
+                <path d="M286 452 C286 428 320 428 320 452 C322 466 326 476 324 490 C314 483 294 483 282 490 C280 476 286 466 286 452 Z" fill="#f2f5ff" />
+                <circle cx="304" cy="455" r="10.5" fill="#f3cba4" />
+                <path d="M286 452 C286 428 320 428 320 452 C315 442 308 440 303 442 C298 440 291 442 286 452 Z" fill="#2f5fd0" />
+                <path d="M300 455 q3 2.2 6 0" fill="none" stroke="#5a3626" stroke-width="1.4" stroke-linecap="round" />
+                <path d="M303 462 q3 1.6 6 0" fill="none" stroke="#c0645a" stroke-width="1.3" stroke-linecap="round" />
+                <circle cx="298" cy="459" r="2.4" fill="#f0a0a0" opacity=".5" />
+              </g>
+              <ellipse cx="326" cy="502" rx="14" ry="7" transform="rotate(-16 326 502)" fill="#2f5fd0" />
+              <ellipse cx="340" cy="499" rx="6.5" ry="4.5" fill="#f3cba4" /><ellipse cx="336" cy="503" rx="6" ry="4" fill="#f3cba4" />
+            </g>
+
+            <!-- JOSEPH (standing, right of manger) -->
+            <g class="a breathe" style="animation-delay:.9s">
+              <path d="M484 580 L490 484 C498 464 528 464 536 484 L546 580 Z" fill="url(#brown)" />
+              <path d="M488 520 C502 508 526 508 542 520 L546 580 L484 580 Z" fill="#c07d3c" opacity=".9" />
+              <path d="M496 524 L494 580 M512 516 L512 580 M528 522 L532 580" stroke="#6b3f1e" stroke-width="2" fill="none" opacity=".7" />
+              <circle class="halo" cx="512" cy="452" r="26" fill="url(#haloG)" />
+              <circle cx="512" cy="450" r="19" fill="none" stroke="#ffd86b" stroke-width="2.5" opacity=".95" />
+              <circle cx="512" cy="454" r="11.5" fill="#f0c49c" />
+              <path d="M499 452 C499 436 525 436 525 452 C521 444 514 442 512 442 C508 442 503 444 499 452 Z" fill="#4a2e1a" />
+              <path d="M500 458 C502 478 522 478 524 458 C519 467 505 467 500 458 Z" fill="#5a3a22" />
+              <circle cx="507.5" cy="453" r="1.4" fill="#2a1a10" /><circle cx="517" cy="453" r="1.4" fill="#2a1a10" />
+              <path d="M510 459 q2 1.4 4 0" fill="none" stroke="#c0645a" stroke-width="1.2" stroke-linecap="round" />
+              <ellipse cx="490" cy="506" rx="16" ry="6.5" transform="rotate(24 490 506)" fill="#8b5a2b" />
+              <circle cx="476" cy="512" r="5.5" fill="#f0c49c" />
+              <path d="M556 580 L556 438 q0 -18 -16 -16" fill="none" stroke="#6b4423" stroke-width="5.5" stroke-linecap="round" />
+              <circle cx="553" cy="500" r="4.6" fill="#f0c49c" />
+            </g>
+
+            <!-- MANGER + BABY -->
+            <g>
+              <path d="M352 508 L452 508 L442 552 L362 552 Z" fill="url(#wood)" />
+              <path d="M356 520 L448 520 M360 536 L444 536" stroke="#5b3a1c" stroke-width="2" />
+              <path d="M368 552 L350 574 M436 552 L454 574 M368 552 L440 574 M436 552 L364 574" stroke="#6b4423" stroke-width="5" stroke-linecap="round" />
+              <path d="M350 508 Q400 490 454 508 Q400 520 350 508 Z" fill="#e8c862" />
+              <g stroke="#f2dc86" stroke-width="2" stroke-linecap="round"><path d="M362 504 l14 -8 M380 500 l16 -7 M420 500 l16 -6 M438 505 l12 -7" /></g>
+              <circle class="halo" cx="398" cy="494" r="38" fill="url(#haloG)" />
+              <g class="a baby">
+                <ellipse cx="410" cy="500" rx="26" ry="10" fill="#fffaf0" />
+                <path d="M392 500 q18 8 36 0" stroke="#e9dcc0" stroke-width="1.5" fill="none" />
+                <circle cx="388" cy="495" r="9.5" fill="#f7d3b0" />
+                <path d="M380 491 q8 -9 17 0" fill="#b67b4a" /><path d="M380 491 q8 -9 17 0" fill="none" stroke="#a0683c" stroke-width="1" />
+                <circle cx="385.5" cy="495" r="1.1" fill="#5b3022" /><circle cx="391" cy="495.4" r="1.1" fill="#5b3022" />
+                <path d="M386 500 q2.6 2 5.4 0" fill="none" stroke="#d2625c" stroke-width="1.2" stroke-linecap="round" />
+                <circle cx="383" cy="498" r="2" fill="#f4a8a0" opacity=".6" /><circle cx="394" cy="498" r="2" fill="#f4a8a0" opacity=".6" />
+                <g transform="translate(404 494)"><ellipse class="a hand" cx="4" cy="0" rx="6" ry="3.4" fill="#f7d3b0" /></g>
+              </g>
+            </g>
+
+            <!-- floating golden sparkles -->
+            <g id="sparks" fill="#ffe9a0"></g>
+          </g>
+
+          <!-- hanging lantern -->
+          <g transform="translate(400 324)">
+            <g class="a lantern">
+              <line x1="0" y1="0" x2="0" y2="40" stroke="#2a2018" stroke-width="2" />
+              <circle id="lampGlow" cx="0" cy="58" r="42" fill="url(#lampG)" />
+              <rect x="-10" y="40" width="20" height="30" rx="3.5" fill="#ffd77a" stroke="#5a3a18" stroke-width="2" />
+              <path d="M-12 40 h24 l-4 -7 h-16 Z" fill="#5a3a18" /><path d="M-10 70 h20 l-2 5 h-16 Z" fill="#5a3a18" />
+              <path class="a flame" d="M0 66 C-5 60 -2 54 0 50 C2 54 5 60 0 66 Z" fill="#fff4b0" />
+            </g>
+          </g>
+          <path d="M190 575 C190 420 260 322 400 322 C540 322 610 420 610 575" fill="none" stroke="#25222e" stroke-width="7" />
+
+          <!-- dark veil while unlit -->
+          <rect id="darkVeil" x="-120" width="1040" height="600" fill="#02030f" pointer-events="none" />
+
+          <!-- Star of Bethlehem -->
+          <g id="bethStar">
+            <circle cx="400" cy="100" r="48" fill="url(#starG)" />
+            <polygon points="400,58 408,92 442,100 408,108 400,142 392,108 358,100 392,92" fill="#fffbe0" />
+          </g>
+
+          <!-- foreground snow -->
+          <path d="M-120 566 L0 566 C120 546 220 576 340 571 C470 581 620 549 800 569 L920 569 L920 600 L-120 600 Z" fill="#e9efff" />
+          <path d="M-120 586 L0 586 C150 573 260 593 400 587 C560 595 680 575 800 589 L920 589 L920 600 L-120 600 Z" fill="#cfd9f5" />
+          <g id="camelLayer"></g>
+          <g id="sheepLayer"></g>
+          <g id="magiLayer"></g>
+        </svg>
+      </div>
+
+      <div class="row">
+        <button class="btn" id="lightBtn">✨ Turn on the lights</button>
+        <button class="btn alt" id="musicBtn">🔇 Music off</button>
+      </div>
+      <p class="hint show" id="hint">✨ Turn on the lights to start “Silent Night”</p>
+
+      <div class="card">
+        <p class="verse">
+          “Today in the town of David a Savior has been born to you.”
+          <small>— Luke 2:11</small>
+        </p>
+        <p class="love">May you always be as peaceful and warm as this Christmas night 💞</p>
+      </div>
+    </main>
+
+    <script>
+      // Edit the name here
+      const NAME = 'Trinh, my love';
+      document.getElementById('who').textContent = 'Made just for ' + NAME + ' 💖';
+      const $ = (id) => document.getElementById(id);
+      const NS = 'http://www.w3.org/2000/svg';
+      const rnd = (a, b) => a + Math.random() * (b - a);
+
+      /* ---------- Background stars (page) ---------- */
+      const starBox = $('stars');
+      for (let i = 0; i < 90; i++) {
+        const s = document.createElement('i');
+        s.style.left = Math.random() * 100 + '%'; s.style.top = Math.random() * 100 + '%';
+        s.style.animationDelay = Math.random() * 3 + 's'; s.style.transform = 'scale(' + (0.6 + Math.random() * 1.2) + ')';
+        starBox.appendChild(s);
+      }
+
+      /* ---------- Scene: sky stars, town, sparks, angels, sheep ---------- */
+      const html = (id, s) => { $(id).insertAdjacentHTML('beforeend', s); };
+      (function buildScene() {
+        let st = '';
+        for (let i = 0; i < 70; i++) st += `<circle class="twk" cx="${rnd(-115, 915).toFixed(0)}" cy="${rnd(5, 330).toFixed(0)}" r="${rnd(0.6, 1.8).toFixed(1)}" fill="#fff" style="animation-delay:${rnd(0, 3).toFixed(1)}s" />`;
+        html('sstars', st);
+
+        // Bethlehem: little flat-roof houses with glowing windows
+        const house = (x, y, w, h, wins) => {
+          let s = `<rect x="${x}" y="${y}" width="${w}" height="${h}" />`;
+          for (let i = 0; i < wins; i++) {
+            const wx = x + 6 + i * ((w - 12) / Math.max(1, wins)), wy = y + h * 0.35;
+            s += `<rect class="win" x="${wx.toFixed(1)}" y="${wy.toFixed(1)}" width="5" height="7" fill="#ffd86b" style="animation-delay:${rnd(0, 3).toFixed(1)}s" />`;
+          }
+          return s;
+        };
+        let t = '';
+        [[20, 442, 36, 34, 2], [62, 430, 30, 46, 2], [98, 446, 44, 30, 3], [148, 436, 32, 40, 2], [186, 450, 34, 28, 2], [-104, 438, 36, 38, 2], [-60, 452, 32, 24, 2]].forEach((a) => (t += house(...a)));
+        [[600, 448, 34, 30, 2], [640, 436, 30, 44, 2], [676, 446, 44, 32, 3], [726, 432, 34, 46, 2], [764, 450, 32, 28, 2], [806, 440, 36, 36, 2], [850, 452, 30, 24, 2], [884, 434, 30, 42, 2]].forEach((a) => (t += house(...a)));
+        t += '<path d="M100 446 a14 14 0 0 1 28 0 Z" /><path d="M690 446 a14 14 0 0 1 28 0 Z" />';
+        html('town', t);
+
+        // golden sparkles rising inside the cave
+        let sp = '';
+        for (let i = 0; i < 22; i++) sp += `<circle class="spark" cx="${rnd(250, 550).toFixed(0)}" cy="${rnd(500, 560).toFixed(0)}" r="${rnd(1.2, 2.6).toFixed(1)}" style="animation-delay:${rnd(0, 6).toFixed(1)}s;--dx:${rnd(-18, 18).toFixed(0)}px" />`;
+        html('sparks', sp);
+
+        // angels
+        const angel = (x, y, s, d) => `
+          <g transform="translate(${x} ${y}) scale(${s})"><g class="a float" style="animation-delay:${d}s">
+            <g class="a wingL"><path d="M-5 8 C-34 -8 -44 -36 -28 -48 C-20 -32 -11 -14 -3 2 Z" fill="url(#wing)" /><path d="M-8 6 C-28 -4 -34 -24 -26 -36" stroke="#b8c6f5" stroke-width="1.2" fill="none" /></g>
+            <g class="a wingR"><path d="M5 8 C34 -8 44 -36 28 -48 C20 -32 11 -14 3 2 Z" fill="url(#wing)" /><path d="M8 6 C28 -4 34 -24 26 -36" stroke="#b8c6f5" stroke-width="1.2" fill="none" /></g>
+            <path d="M-10 4 C-15 24 -19 44 -24 58 L24 58 C19 44 15 24 10 4 Z" fill="#fffaf0" /><path d="M-6 12 L-10 58 M0 10 L0 58 M6 12 L10 58" stroke="#e5dcc4" stroke-width="1.3" opacity=".8" />
+            <ellipse cx="-12" cy="14" rx="7" ry="3" transform="rotate(-24 -12 14)" fill="#fffaf0" /><ellipse cx="12" cy="14" rx="7" ry="3" transform="rotate(24 12 14)" fill="#fffaf0" />
+            <circle cx="0" cy="-5" r="8.5" fill="#f7d3b0" /><path d="M-9 -6 C-9 -16 9 -16 9 -6 C6 -11 -6 -11 -9 -6 Z" fill="#e8b84a" />
+            <circle cx="-3" cy="-4" r="1" fill="#4a2a1a" /><circle cx="3" cy="-4" r="1" fill="#4a2a1a" />
+            <ellipse class="halo" cx="0" cy="-19" rx="10" ry="3.2" fill="none" stroke="#ffd86b" stroke-width="2" />
+            <circle class="halo" cx="0" cy="-5" r="22" fill="url(#haloG)" opacity=".5" />
+          </g></g>`;
+        html('angels', angel(205, 170, 0.95, 0) + angel(600, 150, 0.72, 1.4) + angel(300, 112, 0.5, 0.7) + angel(-30, 235, 0.62, 2.1) + angel(850, 215, 0.62, 0.4));
+
+        // sheep (heads nod while grazing)
+        const sheep = (x, y, s, f, d) => `
+          <g transform="translate(${x} ${y}) scale(${f * s} ${s})">
+            <rect x="-14" y="6" width="5" height="12" rx="2" fill="#3a3340" /><rect x="8" y="6" width="5" height="12" rx="2" fill="#3a3340" />
+            <g fill="#f8f8f3" stroke="#dde2f0" stroke-width=".8">
+              <circle cx="-14" cy="-6" r="12" /><circle cx="0" cy="-12" r="13" /><circle cx="14" cy="-6" r="12" /><circle cx="-4" cy="2" r="13" /><circle cx="10" cy="2" r="12" /><circle cx="-18" cy="3" r="9" />
+            </g>
+            <g class="a stail" style="animation-delay:${d}s"><circle cx="-26" cy="-4" r="4" fill="#f8f8f3" /></g>
+            <g class="a shead" style="animation-delay:${d}s">
+              <ellipse cx="26" cy="-4" rx="8" ry="9.5" fill="#3a3340" /><ellipse cx="19" cy="-9" rx="4.5" ry="2.4" transform="rotate(-30 19 -9)" fill="#2c2632" />
+              <circle cx="24" cy="-14" r="6.5" fill="#f8f8f3" /><circle cx="29" cy="-6" r="1.4" fill="#fff" /><circle cx="29.4" cy="-6" r=".7" fill="#111" />
+            </g>
+          </g>`;
+        // shepherds + flock (left side), kneeling shepherd next to the cave
+        const shepherd = (x, y, sc, o, d, kneel) => kneel ? `
+          <g transform="translate(${x} ${y}) scale(${sc})">
+            <ellipse cx="0" cy="2" rx="26" ry="5" fill="#0a1240" opacity=".28" />
+            <path d="M-30 0 L-22 -58" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round" />
+            <path d="M-22 -58 q2 -12 12 -10" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round" fill="none" />
+            <g class="a prayer" style="animation-delay:${d}s">
+              <path d="M-18 -42 C-24 -22 -24 -8 -24 0 L24 0 C24 -8 22 -22 16 -42 Z" fill="${o.cloak}" />
+              <path d="M-14 -44 C-18 -24 -18 -10 -18 0 L20 0 C18 -10 16 -24 12 -44 C5 -48 -6 -48 -14 -44 Z" fill="${o.tunic}" />
+              <rect x="-15" y="-24" width="30" height="4.5" fill="${o.sash}" />
+              <path d="M8 -40 C14 -38 18 -34 18 -29" stroke="${o.tunic}" stroke-width="8" stroke-linecap="round" fill="none" />
+              <circle cx="19" cy="-28" r="3.6" fill="${o.skin}" /><circle cx="22" cy="-30" r="3.2" fill="${o.skin}" />
+              <circle cx="3" cy="-56" r="9.5" fill="${o.skin}" />
+              <path d="M-6 -50 C-5 -40 12 -40 12 -50 C8 -45 -2 -45 -6 -50 Z" fill="${o.beard}" />
+              <path d="M-7 -58 C-7 -72 13 -72 13 -58 C9 -64 -3 -64 -7 -58 Z" fill="${o.cloth}" />
+              <path d="M-7 -58 C-11 -50 -10 -44 -7 -42 L-3 -56 Z" fill="${o.cloth}" />
+              <path d="M-6 -62 Q3 -57 12 -62" stroke="${o.band}" stroke-width="2.4" fill="none" />
+              <circle cx="7.5" cy="-57" r="1.2" fill="#2a1a10" />
+            </g>
+          </g>` : `
+          <g transform="translate(${x} ${y}) scale(${sc})">
+            <ellipse cx="0" cy="2" rx="26" ry="5" fill="#0a1240" opacity=".28" />
+            <g class="a sway" style="animation-delay:${d}s">
+              <path d="M24 0 L24 -88" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round" />
+              <path d="M24 -88 q0 -15 -13 -13" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round" fill="none" />
+              <path d="M-18 -58 C-24 -30 -22 -10 -20 0 L20 0 C22 -10 24 -30 18 -58 Z" fill="${o.cloak}" />
+              <path d="M-13 -60 C-16 -34 -17 -14 -18 0 L18 0 C17 -14 16 -34 13 -60 C6 -64 -6 -64 -13 -60 Z" fill="${o.tunic}" />
+              <rect x="-15" y="-34" width="30" height="5" fill="${o.sash}" />
+              <path d="M10 -56 C18 -52 22 -46 24 -42" stroke="${o.tunic}" stroke-width="8" stroke-linecap="round" fill="none" />
+              <circle cx="24" cy="-42" r="3.6" fill="${o.skin}" />
+              <g transform="translate(-17 -44)"><ellipse cx="0" cy="0" rx="11" ry="8" fill="#f8f8f3" stroke="#dde2f0" stroke-width=".8" /><ellipse cx="9" cy="-6" rx="5" ry="5.5" fill="#3a3340" /><circle cx="11" cy="-7" r="1" fill="#fff" /><circle cx="-9" cy="-2" r="4" fill="#f8f8f3" /></g>
+              <path d="M-12 -52 C-6 -46 2 -45 8 -48" stroke="${o.tunic}" stroke-width="8" stroke-linecap="round" fill="none" />
+              <circle cx="0" cy="-72" r="9.5" fill="${o.skin}" />
+              <path d="M-7 -68 C-6 -58 7 -58 7 -68 C4 -63 -3 -63 -7 -68 Z" fill="${o.beard}" />
+              <path d="M-11 -72 C-11 -88 11 -88 11 -72 C7 -78 -7 -78 -11 -72 Z" fill="${o.cloth}" />
+              <path d="M-11 -72 C-15 -64 -13 -58 -10 -55 L-6 -70 Z" fill="${o.cloth}" />
+              <path d="M-10 -77 Q0 -71 10 -77" stroke="${o.band}" stroke-width="2.6" fill="none" />
+              <circle cx="3.6" cy="-73" r="1.2" fill="#2a1a10" /><circle cx="-1.6" cy="-73" r="1.2" fill="#2a1a10" />
+            </g>
+          </g>`;
+        // small campfire for the shepherds
+        const fire = (x, y) => `
+          <g id="fire" transform="translate(${x} ${y})">
+            <ellipse cx="0" cy="-6" rx="70" ry="38" fill="url(#lampG)" opacity=".75" />
+            <path d="M-12 2 L12 -4 M12 2 L-12 -4" stroke="#6b4423" stroke-width="4" stroke-linecap="round" />
+            <g class="a flame"><path d="M0 -3 C-10 -8 -8 -20 0 -28 C8 -20 10 -8 0 -3 Z" fill="#ff8a2a" /><path d="M0 -4 C-5 -8 -4 -14 0 -18 C4 -14 5 -8 0 -4 Z" fill="#ffe08a" /></g>
+            <circle class="puff" cx="0" cy="-26" r="3" fill="#dfe4f5" style="--px:8px" /><circle class="puff" cx="0" cy="-26" r="2.4" fill="#dfe4f5" style="--px:-6px;animation-delay:2s" />
+          </g>`;
+        const shep1 = { cloak: '#5a3a22', tunic: '#b5793c', sash: '#7a2f2f', skin: '#e8b98f', beard: '#5a3a22', cloth: '#f3ead2', band: '#8a5a2b' };
+        const shep2 = { cloak: '#2f5a4a', tunic: '#c9a24a', sash: '#6a3a1a', skin: '#d9a47a', beard: '#2c2018', cloth: '#d9e6f2', band: '#2f5a4a' };
+        html('sheepLayer',
+          fire(-8, 590) +
+          sheep(-58, 571, 0.8, 1, 0.5) +
+          sheep(62, 570, 0.92, 1, 0) +
+          shepherd(-95, 582, 1.0, shep1, 0, false) +
+          sheep(14, 587, 0.78, 1, 1.2) +
+          shepherd(118, 585, 1.0, shep2, 0.8, true) +
+          sheep(160, 587, 0.5, 1, 1)
+        );
+
+        // camel (right side), drawn facing right and flipped to face the cave
+        const camel = (x, y, sc) => `
+          <g transform="translate(${x} ${y}) scale(${-sc} ${sc})">
+            <ellipse cx="0" cy="2" rx="62" ry="6" fill="#0a1240" opacity=".28" />
+            <g class="a cam">
+              <path d="M-40 -46 L-42 -2 L-34 -2 L-30 -40 Z" fill="#a67c43" /><path d="M24 -46 L28 -2 L36 -2 L34 -40 Z" fill="#a67c43" />
+              <path d="M-52 -50 C-62 -44 -64 -26 -60 -10" stroke="#b88a4a" stroke-width="4" fill="none" stroke-linecap="round" class="a tail" />
+              <path d="M-50 -62 C-54 -40 -40 -34 -36 -2 L-24 -2 L-22 -36 L16 -36 L20 -2 L32 -2 C34 -30 50 -44 50 -62 C50 -80 -50 -82 -50 -62 Z" fill="#c99a5b" />
+              <path d="M-26 -72 C-22 -100 8 -100 12 -72 Z" fill="#c99a5b" />
+              <path d="M-40 -54 L36 -54 L32 -30 L-36 -30 Z" fill="#b23a48" />
+              <path d="M-40 -54 L36 -54 M-36 -30 L32 -30" stroke="#ffd86b" stroke-width="3" />
+              <path d="M-22 -54 L-22 -30 M-6 -54 L-6 -30 M10 -54 L10 -30 M24 -54 L24 -30" stroke="#ffd86b" stroke-width="1.6" opacity=".8" />
+              <circle cx="-22" cy="-42" r="3" fill="#ffd86b" /><circle cx="2" cy="-42" r="3" fill="#ffd86b" /><circle cx="24" cy="-42" r="3" fill="#ffd86b" />
+              <rect x="-14" y="-102" width="26" height="14" rx="3" fill="#8a5a2b" stroke="#ffd86b" stroke-width="1.6" /><path d="M-14 -96 H12" stroke="#ffd86b" stroke-width="1.6" /><circle cx="-1" cy="-96" r="2" fill="#ffd86b" />
+              <path d="M-40 -30 v8 M-30 -30 v6 M24 -30 v6 M34 -30 v8" stroke="#ffd86b" stroke-width="2" stroke-linecap="round" />
+              <path d="M-28 -2 L-20 -2 M-44 -2 L-32 -2 M24 -2 L36 -2" stroke="#7d5a2e" stroke-width="4" stroke-linecap="round" />
+              <g class="a camhead">
+                <path d="M38 -62 C54 -72 54 -92 58 -106" stroke="#c99a5b" stroke-width="15" fill="none" stroke-linecap="round" />
+                <ellipse cx="68" cy="-112" rx="15" ry="9" transform="rotate(-12 68 -112)" fill="#c99a5b" />
+                <ellipse cx="78" cy="-108" rx="8" ry="6.4" fill="#d8ac6e" />
+                <ellipse cx="56" cy="-118" rx="3.6" ry="6" transform="rotate(-25 56 -118)" fill="#a67c43" />
+                <circle cx="66" cy="-115" r="2" fill="#2a1a10" /><circle cx="66.6" cy="-115.6" r=".7" fill="#fff" />
+                <circle cx="82" cy="-111" r="1.1" fill="#6b4a22" /><path d="M72 -104 q6 2 12 -1" stroke="#7d5a2e" stroke-width="1.2" fill="none" stroke-linecap="round" />
+                <path d="M58 -102 L56 -92" stroke="#b23a48" stroke-width="4" stroke-linecap="round" /><circle cx="56" cy="-90" r="2.4" fill="#ffd86b" />
+                <circle class="puff" cx="85" cy="-111" r="2.4" fill="#dfe4f5" style="--px:10px" /><circle class="puff" cx="85" cy="-111" r="2" fill="#dfe4f5" style="--px:6px;animation-delay:2.2s" />
+              </g>
+            </g>
+          </g>`;
+        html('camelLayer', camel(850, 592, 0.95));
+
+        // Three Wise Men: gold, frankincense, myrrh. They walk toward the cave from the right.
+        const gifts = {
+          gold: `<g transform="translate(-24 -46)"><rect x="-9" y="-11" width="18" height="13" rx="2" fill="#ffd23f" stroke="#b8860b" stroke-width="1.2" /><rect x="-10" y="-15" width="20" height="5" rx="2" fill="#ffe58f" stroke="#b8860b" stroke-width="1" /><path d="M0 -15 V2" stroke="#d94a4a" stroke-width="2" /><circle class="glint" cx="6" cy="-18" r="2" fill="#fff" /></g>`,
+          incense: `<g transform="translate(-24 -46)"><path d="M-9 -8 Q0 4 9 -8 Z" fill="#ffd23f" stroke="#b8860b" stroke-width="1.2" /><path d="M-5 -8 Q0 -16 5 -8 Z" fill="#ffe58f" stroke="#b8860b" stroke-width="1" /><circle class="puff" cx="0" cy="-16" r="3" fill="#f1ecff" style="--px:-6px" /><circle class="puff" cx="2" cy="-18" r="2.6" fill="#f1ecff" style="--px:6px;animation-delay:1.4s" /><circle class="puff" cx="-1" cy="-17" r="2.2" fill="#f1ecff" style="--px:-2px;animation-delay:2.8s" /></g>`,
+          myrrh: `<g transform="translate(-24 -46)"><path d="M-6 -14 h12 l-2 5 q6 4 5 11 h-18 q-1 -7 5 -11 Z" fill="#e8b84a" stroke="#b8860b" stroke-width="1.2" /><rect x="-4" y="-17" width="8" height="4" rx="1.5" fill="#c8941a" /><circle class="glint" cx="-3" cy="-4" r="1.6" fill="#fff" style="animation-delay:.9s" /></g>`
+        };
+        const king = (x, y, sc, o, d, extra) => `
+          <g transform="translate(${x} ${y}) scale(${sc})">
+            <ellipse cx="0" cy="2" rx="28" ry="5" fill="#0a1240" opacity=".28" />
+            <g class="a ${extra || 'walk'}" style="animation-delay:${d}s">
+              <path d="M-21 -62 C-27 -32 -25 -10 -23 0 L23 0 C25 -10 27 -32 21 -62 Z" fill="${o.cape}" />
+              <path d="M-15 -64 C-18 -36 -19 -14 -20 0 L20 0 C19 -14 18 -36 15 -64 C8 -68 -8 -68 -15 -64 Z" fill="${o.robe}" />
+              <path d="M-14 -50 C-6 -44 6 -44 14 -50" stroke="#00000022" stroke-width="2" fill="none" />
+              <path d="M0 -66 L0 -2" stroke="#ffd86b" stroke-width="3" /><path d="M-20 -4 H20" stroke="#ffd86b" stroke-width="3" />
+              <rect x="-15" y="-38" width="30" height="4" fill="#ffd86b" /><circle cx="0" cy="-36" r="2.4" fill="#d94a4a" />
+              <path d="M-10 -66 Q0 -57 10 -66" stroke="#ffd86b" fill="none" stroke-width="3" />
+              <ellipse cx="17" cy="-50" rx="5" ry="13" transform="rotate(-6 17 -50)" fill="${o.robe}" />
+              <circle cx="19" cy="-38" r="3.6" fill="${o.skin}" />
+              <path d="M-14 -62 C-22 -56 -26 -50 -26 -42" stroke="${o.robe}" stroke-width="9" stroke-linecap="round" fill="none" />
+              <circle cx="0" cy="-77" r="10.5" fill="${o.skin}" />
+              <path d="M-9 -75 C-9 -61 9 -61 9 -75 C5 -69 -5 -69 -9 -75 Z" fill="${o.beard}" />
+              <circle cx="-3.6" cy="-78" r="1.3" fill="#2a1a10" /><circle cx="3.6" cy="-78" r="1.3" fill="#2a1a10" />
+              <path d="M-2.4 -72.5 q2.4 1.4 4.8 0" stroke="#c0645a" stroke-width="1.1" fill="none" stroke-linecap="round" />
+              <path d="M-10 -85 L-10 -96 L-5 -91 L0 -99 L5 -91 L10 -96 L10 -85 Z" fill="#ffd23f" stroke="#b8860b" stroke-width="1.2" />
+              <circle cx="-10" cy="-96" r="1.8" fill="#e8445a" /><circle cx="0" cy="-99" r="2" fill="#4a8cff" /><circle cx="10" cy="-96" r="1.8" fill="#2ecf7a" />
+              ${gifts[o.gift]}
+              <circle cx="-26" cy="-42" r="4" fill="${o.skin}" />
+            </g>
+          </g>`;
+        html('magiLayer',
+          '<ellipse class="win-lit" cx="700" cy="548" rx="150" ry="70" fill="url(#lampG)" opacity=".8" />' +
+          king(628, 590, 0.95, { robe: '#7a3fb5', cape: '#4b2478', skin: '#f2c9a2', beard: '#f1efe8', gift: 'gold' }, 0, 'bow') +
+          king(686, 592, 0.92, { robe: '#c43a4a', cape: '#7a1f2c', skin: '#c58b5c', beard: '#3b2a20', gift: 'incense' }, 0.7) +
+          king(746, 590, 0.95, { robe: '#1f8a70', cape: '#0f5545', skin: '#7a4a2e', beard: '#1c1410', gift: 'myrrh' }, 1.4)
+        );
+
+      })();
+
+      /* ---------- Lyrics synced to the song (Silent Night, public domain) ----------
+         Measured on audio/Silent Night.mp3: 6 verses of 12 bars; each lyric line = 2 bars = 3.872 s.
+         VERSE_START = time of the first note ("Si-") of every verse, in seconds.
+         If you swap the song, re-measure these and the line length. */
+      const VERSE_START = [0.35, 23.58, 46.80, 70.03, 93.26, 116.49];
+      const LINE_LEN = 23.23 / 6;
+      const V1 = ['Silent night, holy night', 'All is calm, all is bright', 'Round yon Virgin Mother and Child', 'Holy Infant so tender and mild', 'Sleep in heavenly peace', 'Sleep in heavenly peace'];
+      const V2 = ['Silent night, holy night', 'Shepherds quake at the sight', 'Glories stream from heaven afar', 'Heavenly hosts sing Alleluia', 'Christ the Savior is born', 'Christ the Savior is born'];
+      const V3 = ['Silent night, holy night', 'Son of God, love’s pure light', 'Radiant beams from Thy holy face', 'With the dawn of redeeming grace', 'Jesus, Lord, at Thy birth', 'Jesus, Lord, at Thy birth'];
+      const VERSES = [V1, V2, V3, V1, V2, V3];
+      const lyric = $('lyric');
+      let shownKey = '';
+      function lyricFrame() {
+        const t = audio.currentTime;
+        let v = 0;
+        for (let i = 0; i < VERSE_START.length; i++) if (t >= VERSE_START[i]) v = i;
+        const local = Math.max(0, t - VERSE_START[v]);
+        let line = Math.min(5, Math.floor(local / LINE_LEN));
+        let p = Math.min(1, (local - line * LINE_LEN) / LINE_LEN) * 100;
+        let text = VERSES[v][line];
+        if (t < VERSE_START[0]) { p = 0; text = V1[0]; }
+        else if (v === VERSE_START.length - 1 && local > LINE_LEN * 6) { p = 100; text = 'Merry Christmas ❤'; }
+        const key = v + ':' + line + ':' + text;
+        if (key !== shownKey) { lyric.innerHTML = '<span>' + text + '</span>'; shownKey = key; }
+        lyric.style.setProperty('--p', p.toFixed(1));
+        requestAnimationFrame(lyricFrame);
+      }
+
+      /* ---------- Snow (canvas) ---------- */
+      const cv = $('snow'), cx = cv.getContext('2d');
+      const flakes = [];
+      function fit() { cv.width = innerWidth; cv.height = innerHeight; }
+      addEventListener('resize', fit); fit();
+      for (let i = 0; i < 70; i++) flakes.push({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: 1 + Math.random() * 2.5, v: 0.4 + Math.random(), d: Math.random() * 6 });
+      (function snow() {
+        cx.clearRect(0, 0, cv.width, cv.height); cx.fillStyle = 'rgba(255,255,255,.85)';
+        flakes.forEach((f) => { f.y += f.v; f.d += 0.02; f.x += Math.sin(f.d) * 0.4; if (f.y > cv.height) { f.y = -5; f.x = Math.random() * cv.width; } cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 7); cx.fill(); });
+        requestAnimationFrame(snow);
+      })();
+
+      /* ---------- Lights: opens lit after a short moment ---------- */
+      const lightBtn = $('lightBtn');
+      function burst() {
+        const e = document.createElement('div'); e.className = 'fl';
+        e.textContent = ['✨', '⭐', '💖', '🌟'][Math.floor(Math.random() * 4)];
+        e.style.left = 10 + Math.random() * 80 + 'vw'; e.style.top = 45 + Math.random() * 40 + 'vh';
+        document.body.appendChild(e); setTimeout(() => e.remove(), 2700);
+      }
+      function setLit(on) {
+        document.body.classList.toggle('lit', on);
+        lightBtn.textContent = on ? '🌙 Turn off the lights' : '✨ Turn on the lights';
+        if (on) { wantMusic = true; audio.play().catch(() => {}); } else { audio.pause(); }
+        hint.classList.toggle('show', !on);
+        if (on) for (let i = 0; i < 12; i++) setTimeout(burst, i * 120);
+      }
+      lightBtn.addEventListener('click', () => setLit(!document.body.classList.contains('lit')));
+      // The scene starts dark: lights and music begin only when the button is pressed
+
+      /* ---------- Music: "Silent Night" starts when the page opens ----------
+         Browsers often block autoplay with sound, so if it is blocked we start on the first tap/key. */
+      const MUSIC_SRC = '../audio/Silent%20Night.mp3';
+      const audio = new Audio(MUSIC_SRC);
+      audio.loop = true; audio.volume = 0.75; audio.preload = 'auto';
+      const musicBtn = $('musicBtn'), hint = $('hint');
+      let wantMusic = true;
+      function label() { musicBtn.textContent = audio.paused ? '🔇 Music off' : '🔊 Music on'; }
+      function tryPlay() {
+        if (!wantMusic) return;
+        audio.play().then(() => { hint.classList.remove('show'); removeWait(); label(); }).catch(() => { hint.classList.add('show'); addWait(); label(); });
+      }
+      const waitEvents = ['pointerdown', 'keydown', 'touchend'];
+      function onFirst() { tryPlay(); }
+      function addWait() { waitEvents.forEach((e) => addEventListener(e, onFirst, { once: true, passive: true })); }
+      function removeWait() { waitEvents.forEach((e) => removeEventListener(e, onFirst)); }
+      audio.addEventListener('error', () => { musicBtn.style.display = 'none'; hint.classList.remove('show'); removeWait(); });
+      audio.addEventListener('play', label); audio.addEventListener('pause', label);
+      musicBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (audio.paused) { wantMusic = true; if (!document.body.classList.contains('lit')) setLit(true); else audio.play().catch(() => {}); }
+        else { wantMusic = false; audio.pause(); }
+        label();
+      });
+      musicBtn.addEventListener('pointerdown', (e) => e.stopPropagation());
+      lyricFrame();
+    </script>
+  </body>
+</html>

@@ -1,18 +1,29 @@
 # Merry Christmas 🎄
 
-Trang web Giáng Sinh tĩnh (HTML + CSS + JS thuần, không cần build). Mở `index.html` bằng server tĩnh bất kỳ, ví dụ:
+Trang web Giáng Sinh tĩnh (HTML + CSS + JS thuần, không cần build). Mở `index.html` (tự chuyển sang `pages/main.html`) bằng server tĩnh bất kỳ, ví dụ:
 
 ```bash
 python3 -m http.server 8000
 ```
 
+Các trang nằm trong `pages/` (mở qua `http://localhost:8000/pages/<tên>.html`):
+
+| Trang | Nội dung |
+|---|---|
+| `pages/main.html` | trang Giáng Sinh chính (thiệp, album, 3 thử thách, quà) |
+| `pages/christmas-tree-3d.html` | cây thông ảnh kỷ niệm 3D (Three.js, cần chạy qua server, không mở `file://`) |
+| `pages/nativity.html` | hang đá Chúa Hài Đồng |
+
 ## Cấu trúc
 
 ```
-index.html        # toàn bộ nội dung trang (các section)
+index.html        # trang gốc, chỉ chuyển hướng sang pages/main.html
+pages/            # các trang: main.html, christmas-tree-3d.html, nativity.html
+lib/three/        # thư viện Three.js dùng cho cây thông 3D (có sẵn, không cần mạng)
 css/              # style, đánh số theo thứ tự nạp (thứ tự quan trọng)
 js/               # script, đánh số theo thứ tự nạp (script thường, dùng chung biến toàn cục)
 images/           # image1.jpg, image2.jpg, ... (ảnh album)
+images/tree/      # t1.jpg, t2.jpg, ... bản thu nhỏ cho cây thông 3D
 icons/            # icon1.svg, icon2.svg, ... (icon Giáng Sinh)
 audio/            # music1.mp3, music2.mp3, ... (nhạc nền)
 ```
@@ -41,5 +52,5 @@ audio/            # music1.mp3, music2.mp3, ... (nhạc nền)
 - **Thêm/xóa ảnh:** chỉ cần bỏ/xóa file `imageN.jpg` (N từ 1 đến 100, không cần liền số) trong `images/`. Trang tự dò ảnh còn tồn tại, nên xóa ảnh nào cũng không bị ô đen. Dùng `.jpg` (không dùng `.heic`). Nếu cần số lớn hơn 100 thì tăng `IMAGE_MAX` trong `js/01-utils.js`.
 - **Thêm/đổi nhạc:** bỏ `musicN.mp3` (N từ 1 đến 50) vào `audio/`. Nhạc phát tuần tự theo số tăng dần (music1, music2, ...), hết bài cuối thì quay lại bài đầu. Trang tự dò file còn tồn tại nên không cần sửa code.
 - **Chỉnh độ khó game:** các hằng số ở đầu mỗi file game (`GOAL`, `TIME`, `MAX_MISS`, ...).
-- **Đổi lời chúc / thư / phiếu thưởng:** sửa trong `index.html` và `js/08-wishes.js`.
-- **Thêm file JS/CSS mới:** thêm thẻ `<script>`/`<link>` trong `index.html` đúng vị trí thứ tự nạp.
+- **Đổi lời chúc / thư / phiếu thưởng:** sửa trong `pages/main.html` và `js/08-wishes.js`. (Cây thông 3D: sửa object `CONFIG` ở đầu `<script>` trong `pages/christmas-tree-3d.html`.)
+- **Thêm file JS/CSS mới:** thêm thẻ `<script>`/`<link>` trong `pages/main.html` (đường dẫn bắt đầu bằng `../`) đúng vị trí thứ tự nạp.
