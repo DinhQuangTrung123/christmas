@@ -6,8 +6,8 @@
   const CENTER = (SIZE * SIZE - 1) / 2; // ô giữa (12) là ô tặng ❤️, không lật được
   const PAIRS = (SIZE * SIZE - 1) / 2; // 12 cặp
   const TIME = 60;
-  const MAX_MISS = 10;
-  const SHUFFLE_EVERY = 3;
+  const MAX_MISS = 20;
+  const SHUFFLE_EVERY = 10;
   const PREVIEW = 5; // giây cho xem trước
   let POOL = []; // số ảnh còn tồn tại, lấy từ imagesReady
   let pairs = PAIRS;
